@@ -1,0 +1,12 @@
+Package: quarry
+Version: 0.1.0
+Section: devel
+Priority: optional
+Architecture: amd64
+Depends: libc6 (>= 2.36), libssl3 | libssl3t64, libgl1, libxkbcommon0
+Recommends: xdg-desktop-portal
+Installed-Size: 34624
+Maintainer: Quarry
+Description: Lightweight database manager for MySQL, PostgreSQL and SQLite
+ Quarry is a lightweight desktop database manager written in Rust:
+ connect, browse, query and edit your data.
