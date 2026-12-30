@@ -1,6 +1,6 @@
 # Quarry
 
-A lightweight, Navicat-style database manager written in Rust (egui/eframe).
+A lightweight database manager written in Rust (egui/eframe).
 Dig into your data: connect, browse, query and edit.
 Supports **MySQL / MariaDB**, **PostgreSQL** and **SQLite**.
 
@@ -10,9 +10,6 @@ Supports **MySQL / MariaDB**, **PostgreSQL** and **SQLite**.
 
 More images: [`docs/promo`](docs/promo) (promo images) and
 [`docs/screenshots`](docs/screenshots) (plain app screenshots, dark and light).
-To regenerate the promo images from new screenshots, run
-`python3 scripts/promo/compose.py docs/screenshots docs/promo assets/icon/quarry-1024.png`
-(needs Pillow).
 
 ## Install
 
@@ -69,8 +66,10 @@ To uninstall the tarball version, delete `~/.local/bin/quarry`,
 `~/.local/share/applications/quarry.desktop` and
 `~/.local/share/icons/hicolor/256x256/apps/quarry.png`.
 
-Linux needs glibc 2.36 or newer (Debian 12, Ubuntu 22.10+, Fedora 37+), OpenSSL 3, OpenGL and
-an X11 or Wayland desktop. File dialogs (Open/Save SQL, Export CSV) use the XDG desktop portal
+Linux needs glibc 2.36 or newer (Debian 12, Ubuntu 22.10+, Fedora 37+), OpenSSL 3, a Vulkan or
+OpenGL (EGL) graphics driver and an X11 or Wayland desktop; desktop installs already have these, and
+the `.deb` pulls in any that are missing. On a minimal system using the tarball, install
+`libxkbcommon-x11-0 libxcursor1 libxrandr2 libxi6 libegl1` (Debian/Ubuntu names) first. File dialogs (Open/Save SQL, Export CSV) use the XDG desktop portal
 (`xdg-desktop-portal`, installed on most desktops).
 
 Your connections and saved queries are kept when you update or uninstall. They live in
@@ -120,7 +119,7 @@ builds natively, the other is cross-compiled. For each architecture it produces
 `dist/Quarry-<version>-linux-<arch>.tar.gz` (portable: unpack and run `./quarry`, or `./install.sh`
 to add it to the app menu for the current user) and `dist/quarry_<version>_<arch>.deb`
 (`sudo apt install ./quarry_….deb`). Needs glibc 2.36+ (Debian 12, Ubuntu 22.10 or newer),
-OpenSSL 3, OpenGL and X11 or Wayland; file dialogs use the XDG desktop portal.
+OpenSSL 3, a Vulkan or OpenGL (EGL) driver and X11 or Wayland; file dialogs use the XDG desktop portal.
 
 The icon is drawn by `assets/icon/generate_icon.py` (needs Pillow); edit it and re-run to change the artwork.
 
@@ -161,7 +160,7 @@ The icon is drawn by `assets/icon/generate_icon.py` (needs Pillow); edit it and 
   changes in one transaction. "Preview SQL" shows the generated statements.
   Editing needs a primary key; without one the table is read-only.
 - **Structure** and **DDL** views.
-- **Object management** (right-click in the sidebar), like Navicat:
+- **Object management** (right-click in the sidebar):
   - **New Database** (MySQL: character set/collation; Postgres: owner), **Drop Database**
   - **New Schema** / **Drop Schema** (Postgres)
   - **New Table** and **Design Table** in a table designer: name, type (with common-type picker),

@@ -3,8 +3,8 @@ Version: 0.1.0
 Section: devel
 Priority: optional
 Architecture: amd64
-Depends: libc6 (>= 2.36), libssl3 | libssl3t64, libgl1, libxkbcommon0
-Recommends: xdg-desktop-portal
+Depends: libc6 (>= 2.36), libssl3 | libssl3t64, libegl1 | libvulkan1, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libx11-xcb1, libxcursor1, libxrandr2, libxi6
+Recommends: libegl-mesa0, mesa-vulkan-drivers, xdg-desktop-portal
 Installed-Size: 34624
 Maintainer: Quarry
 Description: Lightweight database manager for MySQL, PostgreSQL and SQLite

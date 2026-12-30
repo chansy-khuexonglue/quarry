@@ -66,8 +66,10 @@ To uninstall the tarball version, delete `~/.local/bin/quarry`,
 `~/.local/share/applications/quarry.desktop` and
 `~/.local/share/icons/hicolor/256x256/apps/quarry.png`.
 
-Linux needs glibc 2.36 or newer (Debian 12, Ubuntu 22.10+, Fedora 37+), OpenSSL 3, OpenGL and
-an X11 or Wayland desktop. File dialogs (Open/Save SQL, Export CSV) use the XDG desktop portal
+Linux needs glibc 2.36 or newer (Debian 12, Ubuntu 22.10+, Fedora 37+), OpenSSL 3, a Vulkan or
+OpenGL (EGL) graphics driver and an X11 or Wayland desktop; desktop installs already have these, and
+the `.deb` pulls in any that are missing. On a minimal system using the tarball, install
+`libxkbcommon-x11-0 libxcursor1 libxrandr2 libxi6 libegl1` (Debian/Ubuntu names) first. File dialogs (Open/Save SQL, Export CSV) use the XDG desktop portal
 (`xdg-desktop-portal`, installed on most desktops).
 
 Your connections and saved queries are kept when you update or uninstall. They live in
@@ -117,7 +119,7 @@ builds natively, the other is cross-compiled. For each architecture it produces
 `dist/Quarry-<version>-linux-<arch>.tar.gz` (portable: unpack and run `./quarry`, or `./install.sh`
 to add it to the app menu for the current user) and `dist/quarry_<version>_<arch>.deb`
 (`sudo apt install ./quarry_….deb`). Needs glibc 2.36+ (Debian 12, Ubuntu 22.10 or newer),
-OpenSSL 3, OpenGL and X11 or Wayland; file dialogs use the XDG desktop portal.
+OpenSSL 3, a Vulkan or OpenGL (EGL) driver and X11 or Wayland; file dialogs use the XDG desktop portal.
 
 The icon is drawn by `assets/icon/generate_icon.py` (needs Pillow); edit it and re-run to change the artwork.
 

@@ -11,7 +11,9 @@
 # `ARCHES="x86_64"` builds only one.
 #
 # Runtime needs: glibc 2.36+ (Debian 12 / Ubuntu 22.10 or newer), OpenSSL 3,
-# OpenGL, and X11 or Wayland. File dialogs use the XDG desktop portal.
+# a Vulkan or EGL (OpenGL) driver, and X11 or Wayland (winit loads the X11,
+# xkbcommon and graphics libraries at runtime; the .deb depends on them).
+# File dialogs use the XDG desktop portal.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -117,8 +119,8 @@ Version: $VERSION
 Section: devel
 Priority: optional
 Architecture: $DEB_ARCH
-Depends: libc6 (>= 2.36), libssl3 | libssl3t64, libgl1, libxkbcommon0
-Recommends: xdg-desktop-portal
+Depends: libc6 (>= 2.36), libssl3 | libssl3t64, libegl1 | libvulkan1, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libx11-xcb1, libxcursor1, libxrandr2, libxi6
+Recommends: libegl-mesa0, mesa-vulkan-drivers, xdg-desktop-portal
 Installed-Size: $SIZE_KB
 Maintainer: Quarry
 Description: Lightweight database manager for MySQL, PostgreSQL and SQLite
