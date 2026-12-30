@@ -1,0 +1,29 @@
+[package]
+name = "quarry-app"
+description = "Quarry desktop database manager (egui)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "quarry"
+path = "src/main.rs"
+
+[dependencies]
+quarry-core.workspace = true
+eframe.workspace = true
+egui-phosphor.workspace = true
+egui_extras.workspace = true
+png.workspace = true
+raw-window-handle = "0.6.2"
+rfd.workspace = true
+serde_json.workspace = true
+
+[build-dependencies]
+winresource = "0.1"
+
+# Hover and cursor while another app is active (see `platform.rs`).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.3"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSCursor", "NSResponder", "NSTrackingArea", "NSView", "NSWindow"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSGeometry", "NSString", "NSValue"] }

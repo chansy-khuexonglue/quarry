@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# `cargo run` / `cargo build` at the root target the desktop app.
+default-members = ["crates/quarry-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+quarry-core = { path = "crates/quarry-core" }
+# core
+dirs = "7.0.0"
+mysql = "28.0.4"
+native-tls = "0.2.18"
+postgres = "0.19.15"
+postgres-native-tls = "0.5.3"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+# app
+eframe = "0.38.1"
+egui-phosphor = "0.15"
+egui_extras = "0.38.1"
+png = "0.18"
+rfd = "0.18.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
