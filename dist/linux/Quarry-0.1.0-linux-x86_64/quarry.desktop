@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Quarry
+GenericName=Database Manager
+Comment=Manage MySQL, PostgreSQL and SQLite databases
+Exec=quarry
+Icon=quarry
+Terminal=false
+Categories=Development;Database;
+StartupWMClass=quarry
